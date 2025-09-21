@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Renjun XU - AI Research Leader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .title {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        nav {
+            background: #34495e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transform: perspective(1000px) rotateX(0deg);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .company {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        .duration {
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .position {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .achievement::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+
+        .publication {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .publication-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-venue {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .publication-authors {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-top: 4px solid #3498db;
+        }
+
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            margin: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .award {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                border-radius: 15px;
+            }
+            
+            header {
+                padding: 2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <div class="profile-img">
+                    🧠
+                </div>
+                <h1>Dr. Renjun XU</h1>
+                <div class="title">ZJU100 Young Professor | AI Research Leader | Former VISA Senior Director</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>zjunlp@outlook.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🏛️</span>
+                        <span>Zhejiang University</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💼</span>
+                        <span>LinkedIn</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🐙</span>
+                        <span>GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="about" class="section">
+                <h2>🎯 Leadership Profile</h2>
+                <div class="highlight-box">
+                    <p>Distinguished AI research leader with 15+ years bridging cutting-edge theoretical research and large-scale industrial applications. Former Senior Director at VISA managing global AI initiatives for 3 billion users. Currently ZJU100 Young Professor driving breakthrough research in deep learning, optimal transport theory, and AI for scientific discovery.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div>Publications in Top Venues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$4.4M</div>
+                        <div>Research Funding Secured</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">180+</div>
+                        <div>Citations (Single Paper)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3B</div>
+                        <div>Users Impacted at VISA</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="section">
+                <h2>💼 Executive Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company">Zhejiang University</div>
+                            <div class="position">ZJU100 Young Professor & Associate Director</div>
+                        </div>
+                        <div class="duration">2018 - Present</div>
+                    </div>
+                    <div class="achievement">Leading China's first superconductor discovery AI achieving 92% accuracy</div>
+                    <div class="achievement">Co-released 100B parameter large language model with industry partners</div>
+                    <div class="achievement">Secured $4.4M in national research funding across 7 major projects</div>
+                    <div class="achievement">Published breakthrough domain adaptation methods in CVPR (150+ citations)</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company">AI Unicorn Company (Stealth)</div>
+                            <div class="position">Chief Algorithm Scientist</div>
+                        </div>
+                        <div class="duration">2023 - Present</div>
+                    </div>
+                    <div class="achievement">Architecting next-generation multimodal interaction AI based on Cognitive Load Theory</div>
+                    <div class="achievement">Developing embodied AI agents for breakthrough human-AI collaboration</div>
+                    <div class="achievement">Building customizable AI platforms enabling personalized intelligent experiences</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company">VISA Inc. (Global HQ)</div>
+                            <div class="position">Senior Director, Global Data & AI</div>
+                        </div>
+                        <div class="duration">2013 - 2018</div>
+                    </div>
+                    <div class="achievement">Built world's largest merchant profiling system serving 3B+ global users</div>
+                    <div class="achievement">Led AI transformation introducing NLP and computer vision to payments</div>
+                    <div class="achievement">Developed deep learning fraud detection for $100B+ transaction volume</div>
+                    <div class="achievement">Won 2018 Global Hackathon (#1 among 2000+ teams worldwide)</div>
+                </div>
+            </section>
+
+            <section id="research" class="section">
+                <h2>🔬 Research Leadership</h2>
+                <div class="highlight-box">
+                    <h3>Core Research Areas</h3>
+                    <p><strong>• Adaptive Generalization in Deep Neural Networks:</strong> Revolutionary optimal transport-based domain adaptation methods solving critical model transfer challenges</p>
+                    <p><strong>• AI for Scientific Discovery:</strong> Breakthrough applications in superconductivity, materials science, and financial risk management</p>
+                    <p><strong>• Large Language Models & Reasoning:</strong> Novel MetaRuleReasoner framework and multimodal logical reasoning chains</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div>National-Level Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">92%</div>
+                        <div>Superconductor Prediction Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">MIT</div>
+                        <div>Student Placement Success</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">CCTV</div>
+                        <div>National Media Coverage</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="publications" class="section">
+                <h2>📚 Key Publications</h2>
+                
+                <div class="publication">
+                    <div class="publication-title">Reliable Weighted Optimal Transport for Unsupervised Domain Adaptation</div>
+                    <div class="publication-venue">CVPR 2020 (CCF-A, 180+ citations)</div>
+                    <div class="publication-authors">With Stanford University & Microsoft Research collaboration</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">S2SNet: A Pretrained Neural Network for Superconductivity Discovery</div>
+                    <div class="publication-venue">IJCAI 2022 (CCF-A)</div>
+                    <div class="publication-authors">First AI model achieving 92% accuracy in superconductor prediction</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Do Large Language Models Truly Grasp Addition? A Rule-Focused Diagnostic</div>
+                    <div class="publication-venue">EMNLP 2025</div>
+                    <div class="publication-authors">Novel mathematical reasoning evaluation framework</div>
+                </div>
+
+                <div class="publication">
+                    <div class="publication-title">Scientific Large Language Models: A Survey on Biological & Chemical Domains</div>
+                    <div class="publication-venue">ACM Computing Surveys 2025 (Impact Factor: 14.3)</div>
+                    <div class="publication-authors">Comprehensive survey of AI for scientific discovery</div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Publication Impact:</strong> 50+ papers in top-tier venues including CVPR, IJCAI, NeurIPS, TKDE, ACM MM. Single paper with 180+ citations. Associate Editor of Big Data Research (JCR Q1).</p>
+                </div>
+            </section>
+
+            <section id="achievements" class="section">
+                <h2>🏆 Leadership Achievements</h2>
+                
+                <div class="award">
+                    <strong>🥇 2021 National Internet+ Innovation Competition</strong><br>
+                    Gold Medal & 3rd Place Nationally (Team Mentor) - Featured on CCTV National News
+                </div>
+                
+                <div class="award">
+                    <strong>🌟 2020 World AI Conference Youth Excellence Award</strong><br>
+                    Recognized for breakthrough contributions to domain adaptation research
+                </div>
+                
+                <div class="award">
+                    <strong>🏅 2018 VISA Global Hackathon Champion</strong><br>
+                    First place among 2000+ international teams for AI innovation
+                </div>
+                
+                <div class="award">
+                    <strong>🎓 Zhejiang Province Distinguished Expert</strong><br>
+                    Provincial recognition for outstanding contributions to AI research (2019)
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <h2>🛠️ Technical Leadership</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>AI/ML Leadership</h3>
+                        <div class="skill-tag">Large Language Models</div>
+                        <div class="skill-tag">Transformer Architecture</div>
+                        <div class="skill-tag">Optimal Transport</div>
+                        <div class="skill-tag">Domain Adaptation</div>
+                        <div class="skill-tag">Knowledge Distillation</div>
+                        <div class="skill-tag">Multimodal AI</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Research Domains</h3>
+                        <div class="skill-tag">AI for Science</div>
+                        <div class="skill-tag">Superconductivity</div>
+                        <div class="skill-tag">Graph Neural Networks</div>
+                        <div class="skill-tag">Time Series Forecasting</div>
+                        <div class="skill-tag">Recommendation Systems</div>
+                        <div class="skill-tag">Financial AI</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Technical Stack</h3>
+                        <div class="skill-tag">PyTorch/TensorFlow</div>
+                        <div class="skill-tag">CUDA/GPU Computing</div>
+                        <div class="skill-tag">Distributed Systems</div>
+                        <div class="skill-tag">Cloud Architecture</div>
+                        <div class="skill-tag">MLOps</div>
+                        <div class="skill-tag">Big Data Analytics</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Executive Skills</h3>
+                        <div class="skill-tag">Team Leadership</div>
+                        <div class="skill-tag">Strategic Planning</div>
+                        <div class="skill-tag">Cross-functional Collaboration</div>
+                        <div class="skill-tag">Product Management</div>
+                        <div class="skill-tag">Stakeholder Management</div>
+                        <div class="skill-tag">International Partnerships</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <h2>🤝 Let's Connect</h2>
+                <div class="highlight-box">
+                    <p>Open to discussing senior leadership opportunities in AI research, VP of AI roles, or research institute director positions. Particularly interested in organizations pushing the boundaries of AI for scientific discovery and large-scale real-world impact.</p>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <strong>📧 Email:</strong> [your.email@zju.edu.cn]<br>
+                        <strong>🏛️ Institution:</strong> Zhejiang University, Data Science Research Center<br>
+                        <strong>🔗 LinkedIn:</strong> [Your LinkedIn Profile]<br>
+                        <strong>🐙 GitHub:</strong> [Your GitHub Profile]<br>
+                        <strong>📜 Google Scholar:</strong> [Your Scholar Profile]
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Dr. Renjun XU. Distinguished AI Research Leader | ZJU100 Young Professor | Former VISA Senior Director</p>
+            <p>Bridging cutting-edge research with transformative real-world applications</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Add scroll animation to sections
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
